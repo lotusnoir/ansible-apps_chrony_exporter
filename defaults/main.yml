@@ -1,5 +1,6 @@
 ---
 ### Install
+chrony_exporter_dockerize: false
 chrony_exporter_install_method: src
 chrony_exporter_install_origin: internet  # or local
 chrony_exporter_dl_executor: host  # or localhost
@@ -21,8 +22,24 @@ chrony_exporter_temp_dir: "/tmp"
 # if chrony_exporter_install_origin: local
 chrony_exporter_local_files: "~/Downloads/shared-files/{{ role_path | basename }}/{{ chrony_exporter_pkg_name }}"
 
+# Docker setup
+chrony_exporter_docker_conf_dir: "/var/lib/chrony_exporter"
+chrony_exporter_docker_image: "quay.io/superq/chrony-exporter"
+chrony_exporter_docker_image_version: "latest"
+chrony_exporter_container_name: "chrony_exporter"
+chrony_exporter_docker_ports:
+  - "{{ chrony_exporter_web_listen }}:{{ chrony_exporter_web_port }}:9123"
+
+chrony_exporter_docker_commands:
+  - "--chrony.address={{ chrony_exporter_chrony_address }}"
+  - "--web.listen-address={{ chrony_exporter_web_listen }}:{{ chrony_exporter_web_port }}"
+
+chrony_exporter_extra_hosts:
+  - "{{ ansible_host }}:{{ ansible_ip }}"
+  - host.docker.internal:host-gateway
+
 ### Config
-chrony_exporter_chrony_address: "unix:///run/chrony/chronyd.sock"
+chrony_exporter_chrony_address: "unix:///run/chrony/chronyd.sock"  # for docker change to localhost or 127.0.0.1
 chrony_exporter_web_listen: "0.0.0.0"
 chrony_exporter_web_port: "9101"
 chrony_exporter_loglevel: "info"
