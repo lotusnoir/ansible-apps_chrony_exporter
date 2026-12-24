@@ -33,6 +33,29 @@ This role only installs and runs the exporter; it expects chrony (chronyd) to al
 | OracleLinux | 8, 9, 10 |
 | RedHat | 8, 9, 10 |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 63.9 s | 25.6 s | 1 |
+| debian12 | 63.1 s | 24.0 s | 1 |
+| debian13 | 62.2 s | 17.2 s | 1 |
+| oraclelinux10 | 35.3 s | 6.5 s | 1 |
+| oraclelinux8 | 34.3 s | 5.9 s | 1 |
+| oraclelinux9 | 34.9 s | 6.4 s | 1 |
+| redhat10 | 31.2 s | 4.0 s | 1 |
+| redhat8 | 21.2 s | 3.6 s | 1 |
+| redhat9 | 68.3 s | 14.1 s | 1 |
+| rocky10 | 10.2 s | 4.3 s | 1 |
+| rocky8 | 50.2 s | 15.0 s | 1 |
+| rocky9 | 27.4 s | 8.1 s | 1 |
+| ubuntu22 | 19.1 s | 11.6 s | 1 |
+| ubuntu24 | 54.5 s | 10.3 s | 1 |
+| ubuntu26 | 27.6 s | 10.5 s | 1 |
+| **Mean** | **40.2 s** | **11.1 s** | 15 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
